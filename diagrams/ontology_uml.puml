@@ -1,0 +1,38 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Flow {
+  +ID : Integer
+}
+
+class FlowStatistics {
+  +bytes : Integer
+  +bytesRev : Integer
+  +packets : Integer
+  +packetsRev : Integer
+  +duration : Float
+}
+
+class Service {
+  +serviceName : String
+}
+
+class Category {
+  +categoryName : String
+}
+
+class Protocol {
+  +protocolName : String
+}
+
+class TcpFlag {
+  +flagName : String
+}
+
+Flow "1" --> "1" FlowStatistics : hasStatistics
+Flow "1" --> "1" Service : hasService
+Flow "1" --> "1" Protocol : usesProtocol
+Flow "1" --> "0..*" TcpFlag : hasTcpFlag
+
+Service "1" --> "1" Category : belongsToCategory
+@enduml

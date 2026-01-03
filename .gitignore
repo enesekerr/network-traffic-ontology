@@ -1,0 +1,15 @@
+
+data/flows-20211011.csv
+data/flows-*.csv
+data/*.csv.gz
+
+
+!data/sampled_flows.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store
